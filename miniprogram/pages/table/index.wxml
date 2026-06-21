@@ -1,0 +1,52 @@
+<view class="page">
+  <view class="topbar">
+    <view>
+      <view class="room-label">房间号</view>
+      <view class="room-code" bindtap="copyRoomCode">{{room.room_code || '------'}}</view>
+    </view>
+    <view class="role-pill">{{isHost ? '房主' : '玩家'}}</view>
+  </view>
+
+  <view class="notice" wx:if="{{room && room.notice_text}}">{{room.notice_text}}</view>
+
+  <view class="board">
+    <view class="board-label">中心奖池</view>
+    <view class="center-score">{{centerTotal}}</view>
+    <view class="water-line">当前水位线 {{room.current_max_bet || 0}}</view>
+  </view>
+
+  <view class="request-panel" wx:if="{{isHost && pendingRequests.length}}">
+    <view class="panel-title">待处理申请</view>
+    <view class="request-item" wx:for="{{pendingRequests}}" wx:key="_id">
+      <image class="request-avatar" src="{{item.avatar_url || '/images/avatar.png'}}"></image>
+      <view class="request-main">
+        <view class="request-name">{{item.nickname}}</view>
+        <view class="request-score">申请带入 {{item.bring_in}} 分</view>
+      </view>
+      <button class="mini-button approve" data-id="{{item._id}}" bindtap="approveRequest">同意</button>
+      <button class="mini-button reject" data-id="{{item._id}}" bindtap="rejectRequest">拒绝</button>
+    </view>
+  </view>
+
+  <view class="seat-grid">
+    <view class="seat-card {{item.player && item.player.status === 'folded' ? 'folded' : ''}} {{item.player && item.player.status === 'all_in' ? 'all-in' : ''}}" wx:for="{{seats}}" wx:key="seatNumber">
+      <view class="seat-number">{{item.seatNumber}}</view>
+      <block wx:if="{{item.player}}">
+        <image class="avatar" src="{{item.player.avatar_url || '/images/avatar.png'}}"></image>
+        <view class="nickname">{{item.player.nickname}}</view>
+        <view class="score-row">
+          <text>剩余</text>
+          <text class="score">{{item.player.current_score}}</text>
+        </view>
+        <view class="round-score">本轮 {{item.player.round_bet}}</view>
+      </block>
+      <block wx:else>
+        <view class="empty-seat">空位</view>
+      </block>
+    </view>
+  </view>
+
+  <view class="action-dock">
+    <view class="dock-hint">当前模块已完成：创建房间、加入申请、房主审批、九宫格实时同步</view>
+  </view>
+</view>

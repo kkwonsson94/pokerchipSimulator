@@ -1,0 +1,39 @@
+<view class="page">
+  <view class="masthead">
+    <view class="title">实时记分盘</view>
+    <view class="subtitle">替代实体分数牌，朋友局实时同步</view>
+  </view>
+
+  <view class="switch">
+    <view class="switch-item {{mode === 'create' ? 'active' : ''}}" data-mode="create" bindtap="setMode">创建新局</view>
+    <view class="switch-item {{mode === 'join' ? 'active' : ''}}" data-mode="join" bindtap="setMode">加入房间</view>
+  </view>
+
+  <view class="form">
+    <view class="field" wx:if="{{mode === 'join'}}">
+      <view class="label">房间号</view>
+      <input class="input code-input" value="{{roomCode}}" type="number" maxlength="6" placeholder="6位数字" bindinput="onRoomCodeInput" />
+    </view>
+
+    <view class="field">
+      <view class="label">带入分数</view>
+      <input class="input" value="{{bringIn}}" type="number" placeholder="例如 1000" bindinput="onBringInInput" />
+    </view>
+
+    <view class="field">
+      <view class="label">玩家昵称</view>
+      <input class="input" value="{{nickname}}" placeholder="可留空，点击按钮后授权获取" bindinput="onNicknameInput" />
+    </view>
+
+    <button class="primary-button" wx:if="{{mode === 'create'}}" bindtap="createRoom">创建新局</button>
+    <button class="primary-button" wx:if="{{mode === 'join'}}" bindtap="requestJoin">提交申请</button>
+  </view>
+
+  <view class="waiting-mask" wx:if="{{waiting}}">
+    <view class="waiting-panel">
+      <view class="waiting-title">{{waitingText}}</view>
+      <view class="waiting-desc">房主同意后会自动进入记分盘</view>
+      <button class="ghost-button" bindtap="cancelWaiting">返回修改</button>
+    </view>
+  </view>
+</view>
